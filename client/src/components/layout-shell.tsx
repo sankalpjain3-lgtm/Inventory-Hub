@@ -1,7 +1,7 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarFooter } from "@/components/ui/sidebar";
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Package, Layers, Truck, ArrowRightLeft, LogOut, User as UserIcon } from "lucide-react";
+import { LayoutDashboard, Package, Layers, Truck, ArrowRightLeft, LogOut, User as UserIcon, Users } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
@@ -16,6 +16,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     { name: "Stock Movement", href: "/stock-movement", icon: ArrowRightLeft },
     { name: "Categories", href: "/categories", icon: Layers },
     { name: "Suppliers", href: "/suppliers", icon: Truck },
+    ...(user?.role === "admin" ? [{ name: "User Management", href: "/users", icon: Users }] : []),
   ];
 
   return (

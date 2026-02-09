@@ -72,7 +72,9 @@ The server entry point (`server/index.ts`) sets up Express middleware, registers
 - Session-based auth with Passport.js Local Strategy
 - Passwords hashed with scrypt + random salt
 - Role-based access: `admin` and `staff` roles
-- Admin-only operations (e.g., creating/updating/deleting items) are checked server-side
+- Admin-only operations (e.g., creating/updating/deleting items, categories, suppliers, and users) are checked server-side
+- Admin cannot delete their own account (server-side + UI prevention)
+- User Management page (/users) is admin-only (sidebar link conditionally rendered)
 - Frontend redirects unauthenticated users to `/auth` page
 
 ### Key Scripts

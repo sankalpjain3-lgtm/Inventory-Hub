@@ -12,6 +12,7 @@ import InventoryPage from "@/pages/inventory-page";
 import CategoriesPage from "@/pages/categories-page";
 import SuppliersPage from "@/pages/suppliers-page";
 import StockMovementPage from "@/pages/stock-movement-page";
+import UsersPage from "@/pages/users-page";
 import NotFound from "@/pages/not-found";
 import LayoutShell from "@/components/layout-shell";
 
@@ -56,6 +57,9 @@ function Router() {
       </Route>
       <Route path="/stock-movement">
         <ProtectedRoute component={StockMovementPage} />
+      </Route>
+      <Route path="/users">
+        <ProtectedRoute component={UsersPage} />
       </Route>
 
       <Route component={NotFound} />

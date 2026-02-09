@@ -144,7 +144,23 @@ export const api = {
         400: errorSchemas.validation,
       },
     },
-    // Add get/update/delete if needed
+    update: {
+      method: 'PATCH' as const,
+      path: '/api/categories/:id' as const,
+      input: insertCategorySchema.partial(),
+      responses: {
+        200: z.custom<typeof categories.$inferSelect>(),
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/categories/:id' as const,
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
   },
 
   suppliers: {
@@ -164,6 +180,23 @@ export const api = {
         400: errorSchemas.validation,
       },
     },
+    update: {
+      method: 'PATCH' as const,
+      path: '/api/suppliers/:id' as const,
+      input: insertSupplierSchema.partial(),
+      responses: {
+        200: z.custom<typeof suppliers.$inferSelect>(),
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/suppliers/:id' as const,
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
   },
 
   stock: {
@@ -177,6 +210,42 @@ export const api = {
       },
     },
   },
+
+  users: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/users' as const,
+      responses: {
+        200: z.array(z.custom<typeof users.$inferSelect>()),
+      },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/users' as const,
+      input: insertUserSchema,
+      responses: {
+        201: z.custom<typeof users.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+    update: {
+      method: 'PATCH' as const,
+      path: '/api/users/:id' as const,
+      input: insertUserSchema.partial(),
+      responses: {
+        200: z.custom<typeof users.$inferSelect>(),
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/users/:id' as const,
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
+  },
 };
 
 // Type exports for frontend and backend use
@@ -186,6 +255,7 @@ export type {
   Category, 
   Supplier, 
   StockMovement,
+  InsertUser,
   InsertSupplier,
   InsertCategory,
   InsertStockMovement,

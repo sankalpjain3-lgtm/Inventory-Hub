@@ -105,6 +105,27 @@ export async function registerRoutes(
     }
   });
 
+  app.patch(api.categories.update.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      const input = api.categories.update.input.parse(req.body);
+      const category = await storage.updateCategory(Number(req.params.id), input);
+      res.json(category);
+    } catch (err) {
+      return res.status(404).json({ message: "Category not found" });
+    }
+  });
+
+  app.delete(api.categories.delete.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      await storage.deleteCategory(Number(req.params.id));
+      res.sendStatus(204);
+    } catch (err) {
+      return res.status(404).json({ message: "Category not found" });
+    }
+  });
+
   // Suppliers
   app.get(api.suppliers.list.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
@@ -128,6 +149,27 @@ export async function registerRoutes(
     }
   });
 
+  app.patch(api.suppliers.update.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      const input = api.suppliers.update.input.parse(req.body);
+      const supplier = await storage.updateSupplier(Number(req.params.id), input);
+      res.json(supplier);
+    } catch (err) {
+      return res.status(404).json({ message: "Supplier not found" });
+    }
+  });
+
+  app.delete(api.suppliers.delete.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      await storage.deleteSupplier(Number(req.params.id));
+      res.sendStatus(204);
+    } catch (err) {
+      return res.status(404).json({ message: "Supplier not found" });
+    }
+  });
+
   // Stock Movement
   app.post(api.stock.movement.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
@@ -144,6 +186,58 @@ export async function registerRoutes(
         return res.status(400).json({ message: err.errors[0].message });
       }
       throw err;
+    }
+  });
+
+  // User Management (Admin only)
+  app.get(api.users.list.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    const allUsers = await storage.getUsers();
+    const sanitized = allUsers.map(({ password, ...rest }) => rest);
+    res.json(sanitized);
+  });
+
+  app.post(api.users.create.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      const input = api.users.create.input.parse(req.body);
+      const hashedPassword = await hashPasswordForSeed(input.password);
+      const user = await storage.createUser({ ...input, password: hashedPassword });
+      const { password, ...sanitized } = user;
+      res.status(201).json(sanitized);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      return res.status(400).json({ message: "Username already exists" });
+    }
+  });
+
+  app.patch(api.users.update.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    try {
+      const input = api.users.update.input.parse(req.body);
+      if (input.password) {
+        input.password = await hashPasswordForSeed(input.password);
+      }
+      const user = await storage.updateUser(Number(req.params.id), input);
+      const { password, ...sanitized } = user;
+      res.json(sanitized);
+    } catch (err) {
+      return res.status(404).json({ message: "User not found" });
+    }
+  });
+
+  app.delete(api.users.delete.path, async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== 'admin') return res.sendStatus(401);
+    if (Number(req.params.id) === req.user?.id) {
+      return res.status(400).json({ message: "Cannot delete your own account" });
+    }
+    try {
+      await storage.deleteUser(Number(req.params.id));
+      res.sendStatus(204);
+    } catch (err) {
+      return res.status(404).json({ message: "User not found" });
     }
   });
 
