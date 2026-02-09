@@ -64,6 +64,7 @@ export class DatabaseStorage implements IStorage {
       categoryId: items.categoryId,
       quantity: items.quantity,
       reorderLevel: items.reorderLevel,
+      unitPrice: items.unitPrice,
       supplierId: items.supplierId,
       attributes: items.attributes,
       createdAt: items.createdAt,
@@ -116,6 +117,7 @@ export class DatabaseStorage implements IStorage {
       categoryId: items.categoryId,
       quantity: items.quantity,
       reorderLevel: items.reorderLevel,
+      unitPrice: items.unitPrice,
       supplierId: items.supplierId,
       attributes: items.attributes,
       createdAt: items.createdAt,
@@ -241,10 +243,13 @@ export class DatabaseStorage implements IStorage {
     let totalItems = 0;
     let lowStockItems = 0;
     let outOfStockItems = 0;
+    let totalValue = 0;
 
     for (const item of allItems) {
       totalItems++;
-      if (item.quantity === 0) {
+      const price = parseFloat(item.unitPrice) || 0;
+      totalValue += item.quantity * price;
+      if (item.quantity <= 0) {
         outOfStockItems++;
       } else if (item.quantity <= item.reorderLevel) {
         lowStockItems++;
@@ -255,7 +260,7 @@ export class DatabaseStorage implements IStorage {
       totalItems,
       lowStockItems,
       outOfStockItems,
-      totalValue: 0 // Not implemented yet
+      totalValue,
     };
   }
 }

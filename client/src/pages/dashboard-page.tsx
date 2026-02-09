@@ -1,6 +1,6 @@
 import { useDashboardStats } from "@/hooks/use-inventory";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Package, AlertTriangle, XCircle, ArrowRight, TrendingUp } from "lucide-react";
+import { Package, AlertTriangle, XCircle, ArrowRight, DollarSign } from "lucide-react";
 import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -26,7 +26,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Stats Grid */}
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title="Total Items"
           value={stats?.totalItems || 0}
@@ -36,8 +36,16 @@ export default function DashboardPage() {
           description="Total products in inventory"
         />
         <StatsCard
+          title="Total Value"
+          value={`$${(stats?.totalValue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          icon={DollarSign}
+          color="text-primary"
+          bg="bg-primary/10"
+          description="Total inventory value"
+        />
+        <StatsCard
           title="Low Stock"
-          value={stats?.lowStockCount || 0}
+          value={stats?.lowStockItems || 0}
           icon={AlertTriangle}
           color="text-amber-500"
           bg="bg-amber-500/10"
@@ -45,7 +53,7 @@ export default function DashboardPage() {
         />
         <StatsCard
           title="Out of Stock"
-          value={stats?.outOfStockCount || 0}
+          value={stats?.outOfStockItems || 0}
           icon={XCircle}
           color="text-destructive"
           bg="bg-destructive/10"
@@ -142,8 +150,8 @@ function StatsCard({ title, value, icon: Icon, color, bg, description }: any) {
 function DashboardSkeleton() {
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 md:grid-cols-3">
-        {[1, 2, 3].map(i => (
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {[1, 2, 3, 4].map(i => (
           <Card key={i} className="shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <Skeleton className="h-4 w-24" />

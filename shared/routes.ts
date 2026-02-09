@@ -69,8 +69,9 @@ export const api = {
       responses: {
         200: z.object({
           totalItems: z.number(),
-          lowStockCount: z.number(),
-          outOfStockCount: z.number(),
+          lowStockItems: z.number(),
+          outOfStockItems: z.number(),
+          totalValue: z.number(),
           recentActivity: z.array(z.custom<typeof stockMovements.$inferSelect & { item: { name: string; sku: string }; user: { username: string } }>()),
         }),
       },

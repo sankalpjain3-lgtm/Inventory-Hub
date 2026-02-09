@@ -211,6 +211,7 @@ async function seedDatabase() {
     categoryId: electronics.id,
     quantity: 50,
     reorderLevel: 10,
+    unitPrice: "1299.99",
     supplierId: supplier.id,
     attributes: { "Warranty Expiry": "2026-01-01", "Serial Number": "SN-9999" }
   });
@@ -219,8 +220,9 @@ async function seedDatabase() {
     sku: "TSH-BLK-M",
     name: "Basic Black T-Shirt",
     categoryId: clothing.id,
-    quantity: 5, // Low stock
+    quantity: 5,
     reorderLevel: 20,
+    unitPrice: "24.99",
     supplierId: supplier.id,
     attributes: { "Size": "M", "Material": "Cotton" }
   });

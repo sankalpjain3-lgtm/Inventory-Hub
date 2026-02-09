@@ -91,6 +91,7 @@ export default function InventoryPage() {
               <TableHead className="font-semibold">SKU</TableHead>
               <TableHead className="font-semibold">Name</TableHead>
               <TableHead className="font-semibold">Category</TableHead>
+              <TableHead className="font-semibold">Unit Price</TableHead>
               <TableHead className="font-semibold">Quantity</TableHead>
               <TableHead className="font-semibold">Status</TableHead>
               {user?.role === 'admin' && <TableHead className="text-right">Actions</TableHead>}
@@ -99,13 +100,13 @@ export default function InventoryPage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="h-24 text-center">
+                <TableCell colSpan={7} className="h-24 text-center">
                   <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />
                 </TableCell>
               </TableRow>
             ) : items?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">
                   No items found.
                 </TableCell>
               </TableRow>
@@ -139,6 +140,7 @@ function ItemRow({ item, isAdmin }: { item: ItemWithCategory, isAdmin: boolean }
           {item.category.name}
         </Badge>
       </TableCell>
+      <TableCell>${parseFloat(item.unitPrice || "0").toFixed(2)}</TableCell>
       <TableCell>{item.quantity}</TableCell>
       <TableCell>
         <StatusBadge status={status} />
@@ -187,6 +189,7 @@ function ItemDialog({ open, onOpenChange, item, trigger }: { open?: boolean, onO
       categoryId: item.categoryId,
       quantity: item.quantity,
       reorderLevel: item.reorderLevel,
+      unitPrice: item.unitPrice || "0",
       supplierId: item.supplierId,
       attributes: item.attributes || {},
     } : {
@@ -195,6 +198,7 @@ function ItemDialog({ open, onOpenChange, item, trigger }: { open?: boolean, onO
       categoryId: undefined,
       quantity: 0,
       reorderLevel: 10,
+      unitPrice: "0",
       supplierId: undefined,
       attributes: {},
     }
@@ -307,7 +311,20 @@ function ItemDialog({ open, onOpenChange, item, trigger }: { open?: boolean, onO
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
+              <FormField
+                control={form.control}
+                name="unitPrice"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Unit Price ($)</FormLabel>
+                    <FormControl>
+                      <Input type="number" step="0.01" min="0" placeholder="0.00" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="quantity"

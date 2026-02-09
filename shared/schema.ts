@@ -42,6 +42,7 @@ export const items = pgTable("items", {
   categoryId: integer("category_id").references(() => categories.id).notNull(),
   quantity: integer("quantity").notNull().default(0),
   reorderLevel: integer("reorder_level").notNull().default(10),
+  unitPrice: text("unit_price").notNull().default("0"),
   supplierId: integer("supplier_id").references(() => suppliers.id),
   attributes: jsonb("attributes").default({}),
   createdAt: timestamp("created_at").defaultNow(),
