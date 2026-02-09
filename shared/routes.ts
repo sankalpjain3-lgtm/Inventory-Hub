@@ -9,7 +9,8 @@ import {
   categories,
   suppliers,
   stockMovements,
-  users
+  users,
+  type InsertItem,
 } from './schema';
 
 // Shared Error Schemas
@@ -176,6 +177,21 @@ export const api = {
     },
   },
 };
+
+// Type exports for frontend and backend use
+export type { 
+  User, 
+  Item, 
+  Category, 
+  Supplier, 
+  StockMovement,
+  InsertSupplier,
+  InsertCategory,
+  InsertStockMovement,
+  DashboardStats,
+} from './schema';
+export type CreateItemRequest = InsertItem;
+export type UpdateItemRequest = Partial<InsertItem>;
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
   let url = path;

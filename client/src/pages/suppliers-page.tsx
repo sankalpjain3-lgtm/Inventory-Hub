@@ -32,7 +32,7 @@ export default function SuppliersPage() {
           <Card key={supplier.id} className="border-border/60 hover:shadow-md transition-shadow">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                <div className="p-2 bg-primary/10 text-primary rounded-lg">
                   <Truck className="h-5 w-5" />
                 </div>
                 <CardTitle>{supplier.name}</CardTitle>

@@ -121,7 +121,7 @@ export default function DashboardPage() {
 function StatsCard({ title, value, icon: Icon, color, bg, description }: any) {
   return (
     <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/60">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {title}
         </CardTitle>
