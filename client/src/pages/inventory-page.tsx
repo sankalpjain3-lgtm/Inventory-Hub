@@ -135,7 +135,7 @@ function ItemRow({ item, isAdmin }: { item: ItemWithCategory, isAdmin: boolean }
       <TableCell className="font-mono text-xs">{item.sku}</TableCell>
       <TableCell className="font-medium">{item.name}</TableCell>
       <TableCell>
-        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 font-normal">
+        <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-normal">
           {item.category.name}
         </Badge>
       </TableCell>
@@ -160,9 +160,9 @@ function StatusBadge({ status }: { status: 'ok' | 'low' | 'out' }) {
     return <Badge variant="destructive" className="font-medium">Out of Stock</Badge>;
   }
   if (status === 'low') {
-    return <Badge className="bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200 font-medium">Low Stock</Badge>;
+    return <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 font-medium">Low Stock</Badge>;
   }
-  return <Badge className="bg-green-100 text-green-800 border-green-200 hover:bg-green-200 font-medium">In Stock</Badge>;
+  return <Badge className="bg-primary/10 text-primary border-primary/20 font-medium">In Stock</Badge>;
 }
 
 // --- Forms & Modals ---

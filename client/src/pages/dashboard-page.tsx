@@ -68,9 +68,9 @@ export default function DashboardPage() {
                   <div key={activity.id} className="flex items-center">
                     <div className={`
                       h-9 w-9 rounded-full flex items-center justify-center border mr-4
-                      ${activity.type === 'in' ? 'bg-green-100 border-green-200 text-green-700' : 
-                        activity.type === 'out' ? 'bg-red-100 border-red-200 text-red-700' :
-                        'bg-blue-100 border-blue-200 text-blue-700'}
+                      ${activity.type === 'in' ? 'bg-primary/10 border-primary/20 text-primary' : 
+                        activity.type === 'out' ? 'bg-destructive/10 border-destructive/20 text-destructive' :
+                        'bg-muted border-border text-muted-foreground'}
                     `}>
                       <ArrowRight className={`h-4 w-4 ${activity.type === 'in' ? 'rotate-180' : ''}`} />
                     </div>
